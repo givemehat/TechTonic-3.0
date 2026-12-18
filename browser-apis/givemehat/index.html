@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Studio — Web Speech API Playground</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="studio">
+      <header class="studio-header">
+        <div>
+          <p class="eyebrow">WD-04 · Web Speech API</p>
+          <h1>Voice Studio</h1>
+        </div>
+        <div class="status-pill" id="statusPill" data-state="idle">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">Ready</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="label-row">
+          <label for="textInput">Script</label>
+          <span class="meta" id="charCount">0 chars · 0 words</span>
+        </div>
+        <textarea
+          id="textInput"
+          rows="5"
+          placeholder="Type or paste text to synthesize..."
+        >Hello! Welcome to Voice Studio, powered by the browser Web Speech API.</textarea>
+
+        <div class="presets" aria-label="Sample prompts">
+          <button type="button" class="chip" data-sample="Hello! Welcome to Voice Studio, powered by the browser Web Speech API.">
+            Intro
+          </button>
+          <button type="button" class="chip" data-sample="Adjusting pitch and speaking rate changes cadence and tone in real time.">
+            Tone test
+          </button>
+          <button type="button" class="chip" data-sample="OpenCode 2026 brings contributors together across web, AI, and systems.">
+            OpenCode
+          </button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field field-full">
+            <label for="voiceSelect">Voice</label>
+            <select id="voiceSelect"></select>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="rateRange">Rate</label>
+              <output id="rateValue" for="rateRange">1.0x</output>
+            </div>
+            <input id="rateRange" type="range" min="0.5" max="2" step="0.1" value="1" />
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="pitchRange">Pitch</label>
+              <output id="pitchValue" for="pitchRange">1.0</output>
+            </div>
+            <input id="pitchRange" type="range" min="0.5" max="2" step="0.1" value="1" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="speakBtn">Speak</button>
+          <button type="button" class="btn btn-secondary" id="pauseBtn" disabled>Pause</button>
+          <button type="button" class="btn btn-ghost" id="stopBtn" disabled>Stop</button>
+        </div>
+
+        <p class="notice" id="supportNotice" hidden></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
